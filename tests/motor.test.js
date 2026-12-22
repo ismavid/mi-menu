@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as M from '../app/motor.js';
 import { grupos, opciones, PLATOS, SEMANA, plato, itemsDe } from '../app/menu.js';
+import { HAY, NOMBRE, menus, preparados, resumen, etiquetas } from '../app/dia.js';
 const { lista, db } = M.preparar(JSON.parse(fs.readFileSync(new URL('../app/data/alimentos.json', import.meta.url))));
 const P = (peso, x = {}) => ({ peso, talla: 162, edad: 50, sexo: 'm', actividad: 'movida', ...x });
 
@@ -98,3 +99,31 @@ test('buscador: tildes, nombres costeños e inglés', () => {
   assert.match(f('mojarras'), /Mojarra/); assert.match(f('platano verde'), /Plátano verde/); assert.ok(M.buscar(lista, 'papaya raw').total > 0);
   assert.equal(M.buscar(lista, 'zzzz').total, 0); assert.ok(M.buscar(lista, '(+*').total >= 0);
 });
+
+test('buscador: lo más parecido sale primero', () => {
+  const T = { 'ajonjolí': 'Ajonjolí', ajonjoli: 'Ajonjolí', ajonj: 'Ajonjolí', huevo: /^Huevo/, huevos: /^Huevo/, papa: /^Papa /, papas: /^Papa/, pollo: /pollo/i, arroz: /^Arroz blanco/, leche: /^Leche/, 'leche entera': 'Leche entera', pan: /^Pan /, miel: /^Miel/, 'azúcar': /^Azúcar/, mantequilla: 'Mantequilla', carne: /^Carne de res/, res: /res/i, queso: /^Queso/, 'atún': /^Atún/, tomate: 'Tomate crudo', 'limón': 'Limón', coco: /^Coco/, linaza: 'Linaza', platano: /^Plátano/, 'frijoles': /^Fríjol/, nueces: 'Nueces', name: 'Ñame cocido', cebolla: 'Cebolla cruda', galletas: /^Galletas/, salmon: 'Salmón', mango: 'Mango maduro', patilla: 'Patilla', suero: /suero costeño/ };
+  const mal = []; for (const q in T) { const n = M.buscar(lista, q).items[0]?.nombre; if (!(T[q] instanceof RegExp ? T[q].test(n) : T[q] === n)) mal.push(`${q} → ${n}`); }
+  assert.deepEqual(mal, []);
+  const r = M.buscar(lista, 'ajonjolí').items; assert.ok(r.length > 15 && r.findIndex(a => /^Bagel/.test(a.nombre)) > 8, 'los bagels siguen, pero abajo');
+  const f = M.buscar(lista, 'res').items.slice(0, 20); assert.ok(!f.some(a => /^Fresa/.test(a.nombre)));
+});
+test('medidas caseras: gramos creíbles', () => { let n = 0; for (const a of lista) for (const [t, g] of a.meds) { n++; assert.ok(t && g >= .5 && g <= 600, a.nombre + t + g); } assert.ok(n > 2500, n);
+  assert.deepEqual(db.get(172187).meds[0], ['huevo', 50]); });
+
+const metas = (peso, pct) => { const p = P(peso), m = M.meta(p, M.mantenimientoInicial(p), pct); return [m.kcal, M.COMIDAS.map(c => M.metaComida(c.id, m.kcal, M.proteinaDia(p)))]; };
+test('menús del día: cuadran, no se repiten e incluyen lo que hay', () => {
+  for (const [w, pct] of [[60, -10], [68, -10], [68, 0], [75, -10]]) { const [kcal, me] = metas(w, pct), prep = preparados(me, db);
+    for (const k of Object.keys(NOMBRE)) assert.ok(prep.some(L => L.some(x => x.tags.has(k))), 'sin platos con ' + k);
+    for (const hay of [[], ['huevo', 'pollo', 'atun'], ...Object.keys(NOMBRE).map(k => [k])]) { const X = menus(prep, { hay, n: 3, seed: 9 });
+      assert.equal(new Set(X.map(x => x.ids.join())).size, 3);
+      for (const x of X) { assert.equal(new Set(x.ids).size, 5); assert.ok(Math.abs(x.kcal / kcal - 1) < .04, `${hay} ${x.kcal}/${kcal}`); assert.ok(x.ag <= 170 && x.ri <= 230, `${hay} ag ${x.ag} ri ${x.ri}`); }
+      if (hay.length) assert.deepEqual(X[0].falta, [], w + ' ' + hay); } }
+});
+test('menús del día: lo ya comido no se toca y la misma semilla da lo mismo', () => { const prep = preparados(metas(68, -10)[1], db);
+  const a = menus(prep, { seed: 3, fijas: { 0: 'd4', 1: null } }), b = menus(prep, { seed: 3, fijas: { 0: 'd4', 1: null } });
+  assert.deepEqual(a, b); for (const x of a) { assert.equal(x.ids[0], 'd4'); assert.equal(x.ids[1], null); }
+  assert.notDeepEqual(menus(prep, { seed: 4 }).map(x => x.ids), menus(prep, { seed: 5 }).map(x => x.ids)); });
+test('resumen del día', () => { const ing = id => plato(id).ing.map(x => x[0]); assert.equal(resumen(['d1', 'm1', 'a4', 'm1', 'c2'].map(ing)), 'Huevo, pollo y atún'); });
+test('bajar la carne reparte las calorías entre los demás', () => { const mc = metas(68, -10)[1][2], r = M.ajustar(itemsDe(plato('a7')), mc, db), i = r.items.findIndex(x => x.id === 173114);
+  const q = M.ajustar(r.items.map((x, j) => j === i ? { id: x.id, base: 40, fijo: true } : x), mc, db); assert.equal(q.items[i].g, 40); assert.ok(r.items[i].g >= 50);
+  assert.ok(Math.abs(q.desvio) < .05, q.desvio); assert.ok(q.items.some((x, j) => j !== i && x.g > r.items[j].g)); });

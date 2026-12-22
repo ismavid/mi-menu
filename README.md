@@ -3,6 +3,8 @@
 App web en español que arma un menú de 5 comidas al día y ajusta los gramos de cada ingrediente a una meta de calorías. Funciona sin internet y se instala en el celular.
 
 - **Primera semana de evaluación:** se come para mantener el peso y se corrige la estimación con los pesajes.
+- **Menús del día:** se marca lo que hay en casa y la app propone días completos que cuadran con la meta.
+- **Edición fácil:** cada ingrediente se sube, baja, cambia o quita en gramos, unidades o tazas, y las calorías se reparten entre los demás.
 - **Slider:** después permite bajar, mantener o subir de peso.
 - **Biblioteca de 131 comidas** livianas de la costa Caribe colombiana, sin cebolla.
 - **6.595 alimentos** para buscar y reemplazar. Dos códigos de color: calorías por peso y azúcar por peso.

@@ -56,7 +56,7 @@
 169967	Brócoli cocido	brocoli	V	0	300	156	taza
 170397	Coliflor cocida	coliflor	V	0	300	124	taza
 169261	Candia cocida	quimbombo okra candia	V	0	250	160	taza
-170403	Cidra cocida	cidrayota chayote papa de pobre	V	0	350	160	taza
+170403	Cidra cocida	cidrayota chayote	V	0	350	160	taza
 168462	Espinaca cruda	espinacas	V	0	200	30	taza
 169146	Remolacha cocida	remolacha	V	0	200	170	taza
 169230	Ajo	diente de ajo	X	0		3	diente
@@ -90,3 +90,71 @@
 171284	Yogur natural entero	yogurt kumis	D	0	250	245	taza
 170904	Kéfir natural bajo en grasa	kefir kumis bulgaros	D	0	300	243	taza
 168917	Quinua cocida	quinoa	H	0	200	185	taza
+170150	Ajonjolí	sesamo semillas	N	0	30	9	cucharada
+169414	Linaza	semillas de lino	N	0	30	10	cucharada
+169418	Semillas de girasol	girasol	N	0	30	9	cucharada
+169415	Semillas de ahuyama (calabaza)	semillas pepitas	N	0	30	8	cucharada
+171287	Huevo crudo	huevo entero	P	0	150	50	huevo
+173423	Huevo frito	huevo	P	0	150	46	huevo
+172185	Omelette	huevo tortilla omelet	P	0	150	61	huevo
+172184	Yema de huevo	yema	P	0	40	17	yema
+172388	Muslo de pollo asado, sin piel	pollo contramuslo	P	0	140	116	muslo
+172376	Pierna de pollo asada, sin piel	pollo pernil	P	0	140	96	pierna
+174491	Hígado de pollo frito	higado pollo	P	0	120	44	hígado
+168634	Carne de res asada (bistec)	carne res bistec lomo	P	0	150	85	porción
+168627	Hígado de res frito	res higado carne	P	0	120	81	tajada
+167827	Chuleta de cerdo asada	cerdo chuleta	P	0	140	85	porción
+173864	Jamón	jamon cerdo	P	0	100	28	tajada
+167914	Tocineta	tocino bacon	P	0	30	8	tajada
+175168	Salmón	salmon pescado	P	0	150	85	porción
+172006	Atún fresco asado	atun pescado	P	0	150	85	porción
+172448	Tofu firme	tofu soya	P	0	200	126	taza
+171265	Leche entera	leche	D	0	250	244	taza
+170847	Queso mozzarella	queso mozarela	D	0	50	28	tajada
+173410	Mantequilla	mantequilla	G	0	14	14	cucharada
+171257	Crema agria (parecida al suero costeño)	suero costeno crema agria	D	0	50	12	cucharada
+169704	Arroz integral cocido	arroz integral	H	0	150	195	taza
+169737	Pasta cocida	pasta espagueti macarrones	H	0	180	140	taza
+169700	Cuscús cocido	cuscus	H	1	180	157	taza
+170033	Papa al horno, sin cáscara	papa asada	H	1	200	156	papa mediana
+168555	Puré de papa	papa pure	H	1	200	210	taza
+169264	Papas a la francesa al horno	papa fritas francesa	H	1	120	85	porción
+168199	Patacón (plátano verde frito)	patacon tostones platano	H	1	120	118	taza
+168200	Tajadas de maduro frito	platano maduro tajada	H	1	120	169	taza
+174924	Pan blanco	pan tajado	H	1	80	28	tajada
+175036	Tortilla de maíz	tortilla maiz	H	1	80	24	tortilla
+172746	Galletas de soda	galleta saladas	H	1	40	3	galleta
+170420	Arvejas cocidas	arveja guisante	L	0	220	160	taza
+170000	Cebolla cruda	cebolla	V	0	200	110	cebolla mediana
+169251	Champiñones crudos	champinon hongo	V	0	250	70	taza
+169988	Apio crudo	apio	V	0	250	40	tallo
+169976	Repollo cocido	repollo col	V	0	250	150	taza
+174683	Uvas	uva	F	1	200	151	taza
+169118	Pera	pera	F	0	220	178	pera mediana
+169928	Durazno	melocoton	F	0	220	150	durazno
+169949	Ciruela	ciruela	F	0	220	66	ciruela
+168153	Kiwi	kiwi	F	0	220	69	kiwi
+171711	Arándanos	arandano	F	0	200	148	taza
+173946	Moras	mora	F	0	220	144	taza
+168155	Limón	limon	F	0	100	67	limón
+168191	Dátiles	datil	F	1	50	24	dátil
+168165	Uvas pasas	pasas	F	1	40	9	cucharada
+173768	Bebida de soya sin azúcar	leche de soya	D	0	250	243	taza
+170169	Coco fresco	coco	N	0	45	45	trozo
+170162	Marañones (nuez de la India)	maranon merey	N	0	30	1.6	marañón
+171025	Aceite de girasol	aceite vegetal	G	0	10	4.5	cucharadita
+171412	Aceite de coco	aceite coco	G	0	10	4.5	cucharadita
+171009	Mayonesa	mayonesa	G	0	15	14	cucharada
+168556	Salsa de tomate dulce (kétchup)	ketchup salsa	S	0	30	17	cucharada
+172234	Mostaza	mostaza	X	0	15	5	cucharadita
+169640	Miel de abejas	miel	S	1	21	21	cucharada
+169655	Azúcar blanca	azucar	S	1	20	4.2	cucharadita
+168833	Azúcar morena	azucar panela	S	1	20	4.6	cucharadita
+170273	Chocolate oscuro (70 a 85 %)	chocolate negro	S	0	30	10	cuadrito
+169593	Cacao en polvo sin azúcar	cacao cocoa	S	0	15	5.4	cucharada
+169098	Jugo de naranja	jugo naranja	B	1	250	248	taza
+168746	Cerveza	cerveza	B	0	350	356	botella
+173190	Vino tinto	vino	B	0	150	147	copa
+173227	Té negro sin azúcar	te	B	0	350	237	taza
+167575	Helado de vainilla	helado	S	1	130	132	taza
+167959	Crispetas sin mantequilla	crispetas palomitas maiz pira	S	0	40	8	taza

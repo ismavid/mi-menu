@@ -31,6 +31,22 @@ def rapido(f, g, cd):
     if re.search(r'potato(es)?,|cassava', e) and 'sweet' not in e: return True
     if g in 'HS' and cd >= 15 and fi < cd * .1 and not re.search(r'pasta|spaghetti|macaroni|barley|bulgur|quinoa', e): return True
     return False
+# Medidas caseras de USDA que se pueden traducir sin duda. Gramos por UNA unidad.
+UNI = [(r'^cups?\b(?!.*(package|yield))', 'taza'), (r'^(tbsp|tablespoons?)\b', 'cucharada'), (r'^(tsp|teaspoons?)\b', 'cucharadita'), (r'^slices?\b(?!.*(thin|large|oz))', 'tajada'),
+ (r'^fillet', 'filete'), (r'^cookies?\b', 'galleta'), (r'^crackers?\b', 'galleta'), (r'^(medium|fruit)\b', 'unidad mediana'), (r'^large\b', 'unidad grande'), (r'^small\b', 'unidad pequeña'), (r'^tortilla', 'tortilla'), (r'^patty', 'torta'), (r'^link', 'salchicha'), (r'^pieces?$', 'pedazo'), (r'^bar\b', 'barra')]
+def medidas(d):
+    import csv
+    R = {}
+    for r in csv.DictReader(open(d+'/food_portion.csv', encoding='utf8')):
+        try: g = float(r['gram_weight']) / float(r['amount'] or 1)
+        except (ValueError, ZeroDivisionError): continue
+        for rx, t in UNI:
+            if re.search(rx, r['modifier'].lower()):
+                L = R.setdefault(int(r['fdc_id']), {})
+                if .5 <= g <= 600: L.setdefault(t, round(g, 1))
+                break
+    return R
+MED = medidas(sys.argv[1])
 out, falt = [], set()
 for f in cargar(sys.argv[1]):
     cd = max(0, f['c'] - (f.get('f') or 0)); g = grupo(f, cd); loc = LOC.pop(f['id'], None)
@@ -43,9 +59,12 @@ for f in cargar(sys.argv[1]):
     if az is None and f['c'] <= .5: az = 0  # sin carbohidratos no puede haber azúcar
     rap = rapido(f, g, cd); mx = mg = None; med = alias = ''
     if loc:
-        alias = loc[2] + ' ' + nom; nom, g, rap = loc[1], loc[3], loc[4] == '1'
+        alias = loc[2] + ' | ' + nom; nom, g, rap = loc[1], loc[3], loc[4] == '1'
         mx = float(loc[5]) if loc[5] else None; mg = float(loc[6]); med = loc[7]
-    out.append([f['id'], nom, f['en'], alias, g, f['kcal'], f['p'], f['g'], f['c'], f.get('f'), az, int(rap), int(bool(loc)), mx, mg, med])
+    ms = [[t, g_] for t, g_ in MED.get(f['id'], {}).items() if t != med]
+    if med: ms = [[med, mg]] + [m for m in ms if not (m[0].startswith('unidad') and med not in ('taza', 'cucharada', 'cucharadita'))]
+    elif ms: med, mg = ms[0]
+    out.append([f['id'], nom, f['en'], alias, g, f['kcal'], f['p'], f['g'], f['c'], f.get('f'), az, int(rap), int(bool(loc)), mx, mg, med, ms[:3]])
 print(len(out), 'alimentos;', sum(o[10] is None for o in out), 'sin dato de azúcar;', len(falt), 'segmentos sin traducir; locales no hallados:', list(LOC))
-campos = ['id','nombre','en','alias','grupo','kcal','p','g','c','f','a','rapido','local','max','medG','med']
+campos = ['id','nombre','en','alias','grupo','kcal','p','g','c','f','a','rapido','local','max','medG','med','meds']
 json.dump({'fuente':'USDA FoodData Central, SR Legacy (abril 2018), CC0','campos':campos,'filas':out}, open('app/data/alimentos.json','w',encoding='utf8'), ensure_ascii=False, separators=(',',':'))

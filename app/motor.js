@@ -21,6 +21,7 @@ export function limites(a) {
   if (a.grupo === 'D' && a.kcal > 120) [min, max, paso] = [15, 50, 5];
   if (a.grupo === 'B' && a.kcal > 150) [min, max, paso] = [5, 30, 1];
   if (a.grupo === 'G' && a.kcal < 400) [min, max, paso] = [10, 60, 5];
+  if (/^huevo/.test(a.med || '') && a.local) [min, paso] = [25, 25]; // medios huevos
   if (a.max) max = a.max;
   if (a.min) min = a.min;
   return { min, max, paso };
@@ -141,21 +142,35 @@ export function cambiar(items, i, nuevoId, m, db) {
 
 // ---------- Buscador ----------
 export const plano = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function buscar(lista, texto, { grupo = null, orden = 'kcal', max = 60 } = {}) {
-  const q = plano(texto).split(/[^a-z0-9%]+/).filter(Boolean).map(w => w.length > 4 ? w.replace(/(es|s)$/, '') : w);
-  const R = [];
+/** Raíz simple para que «tomates» y «tomate», o «nueces» y «nuez», sean la misma palabra. */
+const raiz = w => w.length > 3 ? w.replace(/s$/, '').replace(/e$/, '').replace(/z$/, 'c') : w;
+const palabras = s => plano(s).split(/[^a-z0-9%]+/).filter(Boolean).map(raiz);
+const GENERICO = /^(semillas|nueces|especias|pescado|aceite), (semillas de |de )?/;
+/** Qué tan cerca está el alimento de lo escrito: 0 es el nombre exacto. null: no coincide. */
+export function cercania(a, q) {
+  a.pn ??= palabras(a.plano.replace(GENERICO, '').split('(')[0]); a.pp ??= palabras(a.plano); a.pa ??= palabras(a.local ? a.alias.split('|')[0] : '');
+  if (!q.length) return a.local ? 0 : 1;
+  const u = q.length - 1, empata = (x, w, i) => x === w || (i === u && w.length > 1 && x.startsWith(w)); // la última palabra puede ir a medias
+  const enOrden = L => q.every((w, i) => L[i] !== undefined && empata(L[i], w, i)), todas = L => q.every((w, i) => L.some(x => empata(x, w, i)));
+  const exactas = L => q.every(w => L.includes(w));
+  if (a.pn.length === q.length && exactas(a.pn)) return 0;
+  if (a.local) { if (exactas(a.pa) && enOrden(a.pn)) return 1; if (exactas(a.pa)) return 1.2; if (enOrden(a.pn)) return 1.4; if (todas(a.pn) || todas(a.pa)) return 1.6; }
+  if (a.pn.length && enOrden(a.pn)) return exactas(a.pn) ? 2 : 2.5;
+  if (exactas(a.pn)) return 3; if (todas(a.pn)) return 3.5;
+  if (todas(a.pp)) return 4;
+  return q.every(w => a.busca.includes(w)) ? (q.every(w => w.length > 3) ? 5 : 6) : null;
+}
+/** orden: 'cerca' (lo más parecido), 'kcal' o 'azucar'. El parecido siempre manda; el orden desempata. */
+export function buscar(lista, texto, { grupo = null, orden = 'cerca', max = 60 } = {}) {
+  const q = palabras(texto), R = [];
   for (const a of lista) {
     if (grupo && a.grupo !== grupo) continue;
-    const t = a.busca, n = a.plano;
-    if (!q.every(w => t.includes(w))) continue;
-    let r = a.local ? 0 : 3;
-    if (q.length) { r += n.startsWith(q[0]) ? 0 : new RegExp('\\b' + q[0]).test(n) ? 1 : 2; }
-    if (nivelAzucar(a).nivel === 'nd') r += 6;
-    R.push([r, a]);
+    const c = cercania(a, q); if (c === null) continue;
+    const nd = nivelAzucar(a).nivel === 'nd' ? 1 : 0, pos = !q.length ? 0 : a.pa.includes(q[0]) ? a.pa.indexOf(q[0]) : Math.max(0, a.pn.indexOf(q[0]));
+    R.push([orden === 'cerca' ? c : Math.floor(c), nd, orden === 'azucar' ? a.a ?? 999 : orden === 'kcal' || !q.length ? a.kcal : pos * 100 + a.pp.length * 10 + a.nombre.length / 100, a]);
   }
-  const v = orden === 'azucar' ? a => a.a ?? 999 : a => a.kcal;
-  R.sort((x, y) => x[0] - y[0] || v(x[1]) - v(y[1]) || x[1].nombre.length - y[1].nombre.length);
-  return { total: R.length, items: R.slice(0, max).map(x => x[1]) };
+  R.sort((x, y) => x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || x[3].nombre.length - y[3].nombre.length);
+  return { total: R.length, items: R.slice(0, max).map(x => x[3]) };
 }
 export function preparar(json) {
   const lista = json.filas.map(f => {

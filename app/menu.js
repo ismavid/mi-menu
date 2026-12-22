@@ -8,8 +8,8 @@ export const PLATOS = {
   desayuno: [
     p('d1', 'Pericos con tomate, ñame y papaya', 'Revuelve los huevos con tomate y pimentón. Sirve con el ñame cocido y la ricota y termina con aguacate y papaya.',
       [172187, 100], [170457, 100], [170108, 40], [170072, 90], [169926, 120], [171707, 30], [171248, 40]),
-    p('d2', 'Avena con canela y fresas, con huevo y ricota', 'Cocina la avena en agua, agrega la leche y la canela, sin azúcar. Pon encima las fresas. Come aparte el huevo con la ricota.',
-      [173905, 200], [170872, 120], [167762, 120], [173424, 75], [171248, 70], CAN),
+    p('d2', 'Avena con canela y fresas, con huevo y ricota', 'Cocina la avena en agua, agrega la leche y la canela, sin azúcar. Pon encima las fresas. Come aparte el huevo con la ricota y el aguacate.',
+      [173905, 220], [170872, 130], [167762, 120], [173424, 75], [171707, 25], [171248, 60], CAN),
     p('d3', 'Cayeye liviano con huevo y ensalada', 'Maja el plátano verde cocido con un poco de su agua y la ricota. Acompaña con huevo, aguacate, tomate y pepino.',
       [168216, 110], [171248, 60], [173424, 75], [170457, 120], [168409, 100], [171707, 30]),
     p('d4', 'Mazorca con huevo, aguacate y ensalada', 'Cocina la mazorca. Sirve con huevo revuelto, yogur natural, aguacate y mucho tomate y pepino.',
