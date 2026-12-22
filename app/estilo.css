@@ -80,3 +80,5 @@ ol.pasos{margin:0 0 12px;padding-left:26px;display:grid;gap:10px}
 svg.peso{width:100%;height:190px;overflow:visible}
 @media(min-width:760px){dialog{margin:auto;height:auto;min-height:60dvh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#pres h3{margin:26px 0 8px}

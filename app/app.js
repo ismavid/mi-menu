@@ -1,5 +1,5 @@
 import * as M from './motor.js';
-import { opciones, SEMANA, plato, itemsDe } from './menu.js';
+import { grupos, SEMANA, plato, itemsDe } from './menu.js';
 
 const $ = s => document.querySelector(s), CLAVE = 'mi-menu-v1';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -150,17 +150,19 @@ function elegir(id) { const a = db.get(id);
   const { r } = probar(id); if (r.ok) return aplicar(r);
   ctx.r = r; abrir('No cabe bien en este plato', `<p>${POR[r.motivo]}</p><p>Con ${esc(a.nombre)} el plato quedaría en ${n0(r.total.kcal)} kcal y ${n0(r.total.cd)} g de carbohidratos.</p><div class="bot"><button class="pri" data-a="volver">Elegir otro</button><button data-a="igual">Usarlo de todos modos</button></div>`); }
 function aplicar(r) { const { c, x, modo } = ctx; fijarPlato(dia, c, { nombre: /\(a mi gusto\)$/.test(x.nombre) || !x.pl ? x.nombre : `${x.nombre} (a mi gusto)`, items: r.items.map(({ id, base, g, fijo }) => fijo ? { id, base: g, fijo } : { id, base }) }); cerrar(); pintar(); avisar(modo === 'mas' ? 'Ingrediente agregado. Ajusté los demás.' : 'Cambio hecho. Ajusté los gramos del plato.'); }
+const TIPOS = { desayuno: 'Desayunos', merienda: 'Meriendas', almuerzo: 'Almuerzos', cena: 'Cenas' }, NOCUADRA = { 'kcal+': 'Pasa tu meta de calorías', 'kcal-': 'Queda corta en calorías', carb: 'Pasa los carbohidratos de esta hora', prot: 'Queda corta en proteína' };
 const FUENTE = { mar: ['Pescado y mariscos', [175177, 173699, 175124, 173674, 173714, 173709, 175180, 174205]], ave: ['Pollo y pavo', [171477, 171478, 174516]], carne: ['Res y cerdo', [168250, 173114]], huevo: ['Huevo', [172187, 173424, 172183]], grano: ['Granos', [172421, 175194, 173735, 170517, 168526, 173757]], lacteo: ['Yogur y ricota', [171248, 173417, 171284, 170903, 170904]] };
 function hojaPlatos(c) { const P = plan(), m = metaDe(c, P), act = comidaDe(dia, c, P).pl?.id;
-  let L = opciones(c).filter(p => p.id !== act).map(p => ({ p, r: M.ajustar(itemsDe(p), m, db) }));
-  const caben = L.filter(x => x.r.ok); if (caben.length >= 5) L = caben; // solo se ofrecen platos que cuadran con su meta
+  const L = grupos(c).flatMap(([t, ps]) => ps.filter(p => p.id !== act).map(p => ({ tipo: t, p, r: M.ajustar(itemsDe(p), m, db) })));
   for (const x of L) { x.d = x.r.total.kcal / x.r.total.masa * 100; x.t = M.plano(x.p.nombre + ' ' + x.p.ing.map(([id]) => db.get(id).nombre + ' ' + db.get(id).alias).join(' ')); }
-  L.sort((a, b) => a.d - b.d);
+  L.sort((a, b) => b.r.ok - a.r.ok || a.d - b.d); // el orden de los grupos lo pone platosRes
   abrir('Elige otra comida', '<div id="pres"></div><button data-a="propia">Armar mi propia comida</button>', '<input id="pq" type="search" placeholder="Busca: mojarra, sopa, batata…" aria-label="Buscar comida" autocomplete="off"><div id="pch"></div>'); ctx = { c, L, q: '', fu: '' }; platosRes(); }
 function platosRes() { const { L, q, fu } = ctx, w = M.plano(q).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/s$/, '') : x), ids = fu && new Set(FUENTE[fu][1]);
   $('#pch').innerHTML = `<div class="chips" role="group" aria-label="Con qué"><button data-f="" aria-pressed="${!fu}">Todas</button>${Object.entries(FUENTE).filter(([, [, x]]) => L.some(l => l.p.ing.some(([i]) => x.includes(i)))).map(([k, [t]]) => `<button data-f="${k}" aria-pressed="${fu === k}">${t}</button>`).join('')}</div>`;
   const V = L.filter(x => w.every(y => x.t.includes(y)) && (!ids || x.p.ing.some(([i]) => ids.has(i))));
-  $('#pres').innerHTML = V.length ? `<p class="s">${V.length} comidas para tu meta. Primero las que llenan más con menos calorías.</p><ul class="lista">${V.map(({ p, r, d }) => `<li><button class="fila" data-plato="${p.id}"><b>${esc(p.nombre)}</b><span class="g">${n0(r.total.kcal)} kcal</span><span class="marcas">${kM(M.nivelKcal({ kcal: d }), `${n0(d)} kcal por 100 g`)}${zM(M.nivelAzucar({ a: r.total.a / r.total.masa * 100 }).nivel)}</span><span class="med">${n0(r.total.masa)} g</span></button></li>`).join('')}</ul>` : '<p>No hay comidas con esa búsqueda. Prueba otra palabra o arma la tuya.</p>'; }
+  const fila = ({ p, r, d }) => `<li><button class="fila" data-plato="${p.id}"><b>${esc(p.nombre)}</b><span class="g">${n0(r.total.kcal)} kcal</span><span class="marcas">${kM(M.nivelKcal({ kcal: d }), `${n0(d)} kcal por 100 g`)}${zM(M.nivelAzucar({ a: r.total.a / r.total.masa * 100 }).nivel)}${r.ok ? '' : `<span class="s">${NOCUADRA[r.motivo]}</span>`}</span><span class="med">${n0(r.total.masa)} g</span></button></li>`;
+  const G = grupos(ctx.c).map(([t], i) => [t, i, V.filter(x => x.tipo === t)]).filter(g => g[2].length);
+  $('#pres').innerHTML = `<p class="s">${V.length} comidas. Los gramos ya están ajustados a tu meta.</p>` + (G.length ? G.map(([t, i, X]) => `<h3>${i ? TIPOS[t] : 'Recomendadas: ' + TIPOS[t].toLowerCase()}</h3><ul class="lista">${X.map(fila).join('')}</ul>`).join('') : '<p>No hay comidas con esa búsqueda. Prueba otra palabra o arma la tuya.</p>'); }
 function preguntar(t, p, si, fn) { ctx = { fn }; abrir(t, `<p>${p}</p><div class="bot"><button class="pri" data-a="cerrar">No, volver</button><button data-a="si">${si}</button></div>`); }
 let tAv; function avisar(t, b, fn) { clearTimeout(tAv); const d = document.createElement('div'); d.textContent = t; if (b) { const x = document.createElement('button'); x.textContent = b; x.onclick = () => { $('#aviso').replaceChildren(); fn(); }; d.append(x); } $('#aviso').replaceChildren(d); if (!b) tAv = setTimeout(() => $('#aviso').replaceChildren(), 4500); }
 

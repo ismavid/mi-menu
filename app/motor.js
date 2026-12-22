@@ -1,10 +1,10 @@
 // Cálculos puros: sin pantalla y sin almacenamiento. Todo se prueba con node.
 export const COMIDAS = [
-  { id: 'desayuno', nombre: 'Desayuno', hora: '7:00', kcal: .23, prot: .24 },
+  { id: 'desayuno', nombre: 'Desayuno', hora: '7:00', kcal: .25, prot: .25 },
   { id: 'media', nombre: 'Merienda de la mañana', hora: '10:00', kcal: .11, prot: .11 },
-  { id: 'almuerzo', nombre: 'Almuerzo', hora: '12:30', kcal: .31, prot: .30 },
+  { id: 'almuerzo', nombre: 'Almuerzo', hora: '12:30', kcal: .28, prot: .28 },
   { id: 'tarde', nombre: 'Merienda de la tarde', hora: '15:30', kcal: .11, prot: .11 },
-  { id: 'cena', nombre: 'Cena', hora: '18:30', kcal: .24, prot: .24 },
+  { id: 'cena', nombre: 'Cena', hora: '18:30', kcal: .25, prot: .25 },
 ];
 export const esMerienda = id => id === 'media' || id === 'tarde';
 export const ACTIVIDAD = { tranquila: 1.4, movida: 1.55, muy: 1.7 };

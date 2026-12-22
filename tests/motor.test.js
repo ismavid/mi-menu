@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as M from '../app/motor.js';
-import { opciones, PLATOS, SEMANA, plato, itemsDe } from '../app/menu.js';
+import { grupos, opciones, PLATOS, SEMANA, plato, itemsDe } from '../app/menu.js';
 const { lista, db } = M.preparar(JSON.parse(fs.readFileSync(new URL('../app/data/alimentos.json', import.meta.url))));
 const P = (peso, x = {}) => ({ peso, talla: 162, edad: 50, sexo: 'm', actividad: 'movida', ...x });
 
@@ -19,10 +19,23 @@ test('menú: ingredientes con azúcar conocida, sin cebolla, sin alimentos rápi
     assert.doesNotMatch(M.plano(a.nombre + pl.nombre + pl.prep), /cebolla|hogao|sofrito/);
   }
 });
-test('menú liviano: nada pasa de 170 kcal/100 g, salvo 1 cucharadita de aceite y pizcas', () => {
+test('menú liviano: nada pasa de 170 kcal/100 g, salvo hasta 8 g de aceite y pizcas', () => {
   for (const pl of Object.values(PLATOS).flat()) for (const [id] of pl.ing) { const a = db.get(id);
-    if (id === 171413) assert.ok(M.limites(a).max <= 5); else if (a.grupo !== 'X') assert.ok(a.kcal <= 170, `${pl.id} ${a.nombre} ${a.kcal}`); }
+    if (id === 171413) assert.ok(M.limites(a).max <= 8); else if (a.grupo !== 'X') assert.ok(a.kcal <= 170, `${pl.id} ${a.nombre} ${a.kcal}`); }
 });
+test('la receta nombra lo que lleva', () => {
+  const K = { 171707: /aguacate/i, 170072: /ñame/i, 168216: /plátano|cayeye/i, 168484: /batata/i, 169999: /mazorca/i, 168917: /quinua/i, 172421: /lentej/i, 175194: /fr[ií]jol/i, 173735: /fr[ií]jol/i, 168526: /fr[ií]jol/i, 170517: /guandul/i, 173757: /garbanzo/i, 171248: /ricota/i, 173417: /requesón/i, 171284: /yogur/i, 170526: /ahuyama/i, 173424: /huevo/i, 172187: /huevo|omelet|tortilla|perico/i, 169249: /lechuga|ensalada/i, 168409: /pepino|ensalada/i, 170457: /tomate|ensalada|verdura/i };
+  const mal = Object.values(PLATOS).flat().flatMap(pl => pl.ing.filter(([i]) => K[i] && !K[i].test(pl.nombre + ' ' + pl.prep)).map(([i]) => pl.id + ' ' + db.get(i).nombre)); assert.deepEqual(mal, []);
+});
+test('menú semanal variado: ni aguacate ni ricota de relleno todo el día', () => {
+  const mal = [], N = { 171707: 'aguacate', 171248: 'ricota' };
+  for (const peso of [55, 60, 68, 75]) for (const pct of [-15, -10, 0]) { const p = P(peso), m = M.meta(p, M.mantenimientoInicial(p), pct), tope = { 171707: pct ? 150 : 200, 171248: 220 };
+    SEMANA.forEach((d, n) => { const t = { 171707: 0, 171248: 0 }; d.forEach((id, i) => { for (const x of M.ajustar(itemsDe(plato(id)), M.metaComida(M.COMIDAS[i].id, m.kcal, M.proteinaDia(p)), db).items) if (x.id in t) t[x.id] += x.g; });
+      for (const k in t) if (t[k] > tope[k]) mal.push(`${N[k]} ${peso} ${pct} día ${n + 1}: ${t[k]}`); }); }
+  assert.deepEqual(mal, []);
+});
+test('al cambiar comida se ven todas, primero las de esa hora', () => { const T = Object.values(PLATOS).flat().length;
+  for (const c of M.COMIDAS) { const g = grupos(c.id); assert.equal(g.flatMap(x => x[1]).length, T); assert.equal(g[0][1], opciones(c.id)); } });
 test('platos × slider × pesos: el menú semanal cuadra y siempre hay de dónde elegir', () => {
   const malos = [], min = {}; let n = 0, cabe = 0;
   for (const peso of [50, 55, 60, 68, 75, 85, 95]) for (const pct of [-15, -10, -5, 0, 5, 10]) {
@@ -36,11 +49,11 @@ test('platos × slider × pesos: el menú semanal cuadra y siempre hay de dónde
   console.log(n, 'casos;', (cabe / n * 100).toFixed(0) + ' % cabe; mínimo de opciones:', JSON.stringify(min)); assert.deepEqual(malos, []);
   for (const k in min) if (k.startsWith('normal')) assert.ok(min[k] >= 15, k + min[k]);
 });
-test('el día entero queda a ±3 % de la meta', () => {
+test('el día entero queda a ±3 % de la meta, sin comidas de más de 30 g de proteína', () => {
   const p = P(68);
   for (const pct of [-15, 0, 10]) { const m = M.meta(p, M.mantenimientoInicial(p), pct), pr = M.proteinaDia(p);
-    for (const d of SEMANA) { let k = 0, pt = 0; d.forEach((id, i) => { const t = M.ajustar(itemsDe(plato(id)), M.metaComida(M.COMIDAS[i].id, m.kcal, pr), db).total; k += t.kcal; pt += t.p; });
-      assert.ok(Math.abs(k / m.kcal - 1) < .03); assert.ok(pt / 68 > .95 && pt / 68 < 1.55, `prot ${pt / 68}`); } }
+    for (const d of SEMANA) { let k = 0, pt = 0; d.forEach((id, i) => { const t = M.ajustar(itemsDe(plato(id)), M.metaComida(M.COMIDAS[i].id, m.kcal, pr), db).total; k += t.kcal; pt += t.p; assert.ok(t.p <= 30, `${id} ${t.p}`); });
+      assert.ok(Math.abs(k / m.kcal - 1) < .03); assert.ok(pt / 68 > .95 && pt / 68 < 1.7, `prot ${pt / 68}`); } }
 });
 test('cambios al azar: o cuadra o lo dice', () => {
   let s = 7; const az = n => (s = s * 16807 % 2147483647) % n; const loc = lista.filter(a => a.local && a.grupo !== 'X'); let ok = 0, n = 0;

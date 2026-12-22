@@ -4,7 +4,7 @@ App web en español que arma un menú de 5 comidas al día y ajusta los gramos d
 
 - **Primera semana de evaluación:** se come para mantener el peso y se corrige la estimación con los pesajes.
 - **Slider:** después permite bajar, mantener o subir de peso.
-- **Biblioteca de platos** livianos de la costa Caribe colombiana, sin cebolla.
+- **Biblioteca de 131 comidas** livianas de la costa Caribe colombiana, sin cebolla.
 - **6.595 alimentos** para buscar y reemplazar. Dos códigos de color: calorías por peso y azúcar por peso.
 
 Los datos personales se guardan solo en el navegador de quien usa la app. No se envían a ningún servidor.
