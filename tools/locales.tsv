@@ -1,0 +1,92 @@
+# id	nombre	alias	grupo	rapido	max	medida_g	medida
+173424	Huevo cocido	huevos duro	P	0	150	50	huevo
+172187	Huevo revuelto	huevos pericos	P	0	150	50	huevo
+172183	Clara de huevo	claras	P	0	200	33	clara
+171477	Pechuga de pollo asada, sin piel	pollo plancha	P	0	140	100	filete pequeño
+171478	Pechuga de pollo cocida y desmechada	pollo guisado sancocho	P	0	140	140	taza
+174516	Pechuga de pavo asada	pavo	P	0	140	85	porción
+175177	Mojarra (tilapia) asada	pescado mojarra tilapia	P	0	150	87	filete
+173699	Pargo asado	pescado pargo rojo	P	0	150	85	porción
+175124	Lisa asada	pescado lisa	P	0	150	85	porción
+173674	Sierra asada	pescado sierra carite	P	0	150	85	porción
+173714	Bagre asado	pescado bagre	P	0	150	85	porción
+173709	Atún en agua, escurrido	atun lata	P	0	150	120	lata escurrida
+175139	Sardinas en aceite, escurridas	sardina lata	P	0	100	12	sardina
+175180	Camarón cocido	camarones	P	0	150	85	porción
+174205	Jaiba cocida	cangrejo jaiba	P	0	150	85	porción
+168250	Lomo de cerdo asado	cerdo lomito	P	0	130	85	porción
+173114	Carne de res molida muy magra, horneada	res carne molida	P	0	130	85	porción
+172224	Queso costeño bajo en sal (aprox. queso blanco)	queso costeño campesino	D	0	50	30	tajada
+172223	Queso fresco	cuajada queso campesino	D	0	50	30	tajada
+171248	Ricota semidescremada	requeson ricotta	D	0	120	240	taza
+170903	Yogur griego natural bajo en grasa	yogurt griego kumis	D	0	250	245	taza
+170886	Yogur natural bajo en grasa	yogurt	D	0	250	245	taza
+171269	Leche descremada	leche deslactosada	D	0	250	245	taza
+170872	Leche baja en grasa	leche semidescremada	D	0	250	245	taza
+169985	Yuca en crudo	yuca	H	1	200	100	trozo
+170072	Ñame cocido	ñame name	H	0	200	136	taza
+168216	Plátano verde cocido	platano verde	H	0	160	200	plátano
+169131	Plátano maduro asado	platano maduro	H	1	120	200	plátano
+168484	Batata cocida, sin piel	batata camote	H	0	200	150	batata mediana
+170440	Papa cocida, sin piel	papa	H	1	200	130	papa mediana
+168878	Arroz blanco cocido	arroz	H	1	150	158	taza
+173904	Avena en hojuelas, seca	avena	H	0	60	10	cucharada
+172688	Pan integral	pan integral tajado	H	0	80	32	tajada
+169748	Harina de maíz integral blanca	harina maiz arepa bollo	H	1	50	10	cucharada
+169999	Mazorca (maíz tierno) cocida	mazorca choclo maiz	H	0	150	90	mazorca pequeña
+172749	Galletas integrales	galleta integral	H	0	40	4	galleta
+172421	Lentejas cocidas	lenteja	L	0	220	198	taza
+175194	Fríjol rojo cocido	frijoles	L	0	220	177	taza
+173735	Fríjol negro cocido	frijoles caraotas	L	0	220	172	taza
+170517	Guandul verde cocido	guandu gandul	L	0	220	153	taza
+168526	Fríjol cabecita negra cocido	frijolito cabeza negra caupi	L	0	220	165	taza
+173757	Garbanzos cocidos	garbanzo	L	0	200	164	taza
+170526	Ahuyama cocida	auyama calabaza	V	0	350	245	taza
+169292	Calabacín cocido	zucchini	V	0	350	180	taza
+170393	Zanahoria cruda	zanahoria	V	0	200	61	zanahoria mediana
+170394	Zanahoria cocida	zanahoria	V	0	200	156	taza
+168409	Pepino con cáscara	pepino cohombro	V	0	300	104	taza en rodajas
+169249	Lechuga verde	lechuga crespa	V	0	150	36	taza
+169975	Repollo crudo	repollo col	V	0	250	89	taza picada
+170457	Tomate crudo	tomate	V	0	300	123	tomate mediano
+170108	Pimentón rojo crudo	pimenton morron	V	0	200	119	pimentón mediano
+170427	Pimentón verde crudo	pimenton	V	0	200	119	pimentón mediano
+169229	Berenjena cocida	berenjena boronia	V	0	350	99	taza
+169141	Habichuela cocida	habichuelas ejotes	V	0	300	125	taza
+169967	Brócoli cocido	brocoli	V	0	300	156	taza
+170397	Coliflor cocida	coliflor	V	0	300	124	taza
+169261	Candia cocida	quimbombo okra candia	V	0	250	160	taza
+170403	Cidra cocida	cidrayota chayote papa de pobre	V	0	350	160	taza
+168462	Espinaca cruda	espinacas	V	0	200	30	taza
+169146	Remolacha cocida	remolacha	V	0	200	170	taza
+169230	Ajo	diente de ajo	X	0		3	diente
+169997	Cilantro	culantro	X	0		1	cucharada
+168156	Jugo de limón	limon	X	0	30	15	cucharada
+171707	Aguacate de cáscara verde	aguacate	G	0	180	50	tajada
+171705	Aguacate	aguacate hass	G	0	90	200	aguacate
+171413	Aceite de oliva	aceite	G	0	5	4.5	cucharadita
+169926	Papaya	papaya	F	0	250	145	taza
+167765	Patilla	sandia patilla	F	1	250	152	taza
+169092	Melón	melon	F	1	250	160	taza
+169124	Piña	pina	F	1	200	165	taza
+169910	Mango maduro	mango	F	0	180	165	taza
+173044	Guayaba	guayaba	F	0	220	55	guayaba
+169108	Granadilla o maracuyá, pulpa con semillas	maracuya granadilla	F	0	150	18	fruta
+167761	Guanábana	guanabana	F	0	200	225	taza
+169097	Naranja	naranja	F	0	250	131	naranja
+169105	Mandarina	mandarina	F	0	220	88	mandarina
+173944	Banano (guineo)	guineo banano banana	F	0	130	118	guineo mediano
+167762	Fresas	fresa	F	0	250	152	taza
+171688	Manzana con cáscara	manzana	F	0	220	182	manzana mediana
+173806	Maní tostado sin sal	mani cacahuate	N	0	30	9	cucharada
+170567	Almendras	almendra	N	0	30	1.2	almendra
+170187	Nueces	nuez nogal	N	0	30	8	nuez entera
+172470	Mantequilla de maní sin sal	crema de mani	N	0	25	16	cucharada
+170172	Leche de coco	coco	G	0	60	15	cucharada
+171890	Café negro (tinto)	tinto cafe	B	0	350	237	taza
+171320	Canela molida	canela	X	0		1	pizca
+173905	Avena cocida en agua	avena sopa colada	H	0	350	234	taza
+173417	Requesón bajo en grasa (cottage)	cottage queso requeson	D	0	200	226	taza
+171284	Yogur natural entero	yogurt kumis	D	0	250	245	taza
+170904	Kéfir natural bajo en grasa	kefir kumis bulgaros	D	0	300	243	taza
+168917	Quinua cocida	quinoa	H	0	200	185	taza

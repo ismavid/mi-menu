@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mi menú</title>
+<meta name="description" content="Menú diario costeño que ajusta los gramos a tu meta de calorías.">
+<meta name="theme-color" content="#1D4C3C">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Mi menú">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra"><b>Mi menú</b><button id="bajon" type="button" hidden>Bajón de azúcar</button></header>
+<main id="vista" tabindex="-1"><p class="carga">Preparando los alimentos…</p></main>
+<nav id="nav" hidden aria-label="Secciones"></nav>
+<dialog id="hoja" aria-labelledby="hoja-t"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<noscript>Esta app necesita JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

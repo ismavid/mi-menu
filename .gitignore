@@ -1,0 +1,5 @@
+notas-privadas/
+node_modules/
+tools/cache/
+*.pdf
+.claude/
